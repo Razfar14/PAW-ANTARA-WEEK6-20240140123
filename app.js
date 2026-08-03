@@ -11,6 +11,8 @@ const dashboardController = require("./controllers/dashboardController");
 
 const productService = require("./services/productService");
 
+const checkRole = require("./middleware/rbaMiddleware");
+
 const app = express();
 
 app.set("view engine", "ejs");
@@ -28,6 +30,9 @@ app.post("/login", authController.handleLogin);
 app.get("/logout", authController.logout);
 
 app.get("/dashboard", authMiddleware, dashboardController.renderDashboard);
+app.get("/admin", authMiddleware, checkRole(["admin"]), (req, res) => {
+  res.send("<h1>Selamat Datang di Halaman Khusus Admin!</h1>");
+});
 
 app.get("/api/products", async (req, res) => {
   try {

@@ -6,7 +6,7 @@
  * @returns {void}
  */
 const renderDashboard = (req, res) => {
-  res.render("dashboard");
+  res.render("dashboard", { user: req.user });
 };
 
 module.exports = {

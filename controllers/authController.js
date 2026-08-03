@@ -20,13 +20,17 @@ const renderLogin = (req, res) => {
  */
 const handleLogin = (req, res) => {
   const { username, password } = req.body;
-  const isValid = authService.loginUser(username, password);
+  const user = authService.loginUser(username, password);
 
-  if (isValid) {
-    res.cookie("auth_token", "akhjwuawiuf", { httpOnly: true });
+  if (user) {
+    res.cookie("user_data", JSON.stringify({
+      username: user.username,
+      role: user.role
+    }), { httpOnly: true });
+    res.cookie("auth_token", "akwhjdhauwdh", {httpOnly: true});
     res.redirect("/dashboard");
   } else {
-    res.render("login", { error: "Username atau password salah bre" });
+    res.render("login", { error: "Username atau password salah" });
   }
 };
 
@@ -38,7 +42,8 @@ const handleLogin = (req, res) => {
  * @returns {void}
  */
 const logout = (req, res) => {
-  res.clearCookie("auth_token");
+  res.clearCookie("user_data");
+  res.clearCookie("aut_token");
   res.redirect("/login");
 };
 

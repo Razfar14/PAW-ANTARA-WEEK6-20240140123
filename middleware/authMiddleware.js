@@ -8,12 +8,23 @@
  */
 const authMiddleware = (req, res, next) => {
   const token = req.cookies.auth_token;
+  const userDataCookie = req.cookies.user_data;
 
-  if (!token) {
+  if (!token || !userDataCookie){
     return res.redirect("/login");
   }
 
-  next();
+  try{
+    const userData = JSON.parse(userDataCookie);
+    req.user = userData;
+    res.locals.user = userData;
+
+    next();
+  } catch(error){
+    console.error("Error parsing user data cookie:", error);
+    res.clearCookie("user_data");
+    res.redirect("/login");
+  }
 };
 
 module.exports = authMiddleware;
